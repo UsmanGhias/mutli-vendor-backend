@@ -1,0 +1,32 @@
+# Python
+*.pyc
+*.pyo
+__pycache__/
+*.pyd
+*.pyo
+*.pdb
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Django
+*.log
+*.pot
+*.py[cod]
+*.sqlite3
+db.sqlite3
+
+# Secrets
+*.env
+.env
+
+# IDE-specific
+.idea/
+.vscode/
+*.swp
+
+# OS-specific
+.DS_Store
+Thumbs.db
