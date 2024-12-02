@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from .models import CustomUser
 
+#User Registration and Authentication
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = CustomUser
@@ -21,4 +22,23 @@ class RegisterSerializer(serializers.ModelSerializer):
             password=validated_data['password']
         )
         return user
+    
+#User Profile Management
+class ProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CustomUser
+        fields = ['id', 'username', 'email', 'phone_number', 'is_customer', 'is_vendor', 'is_rider']
+
+class ProfileUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CustomUser
+        fields = ['username', 'email', 'phone_number']
+
+    def update(self, instance, validated_data):
+        instance.username = validated_data.get('username', instance.username)
+        instance.email = validated_data.get('email', instance.email)
+        instance.phone_number = validated_data.get('phone_number', instance.phone_number)
+        instance.save()
+        return instance
+
 
