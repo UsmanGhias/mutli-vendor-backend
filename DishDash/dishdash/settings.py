@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -107,6 +108,8 @@ USE_I18N = True
 USE_TZ = True
 
 INSTALLED_APPS += ['corsheaders']
+INSTALLED_APPS += ['rest_framework_simplejwt.token_blacklist']
+
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
@@ -118,6 +121,17 @@ REST_FRAMEWORK = {
 }
 
 AUTH_USER_MODEL = 'authentication.CustomUser'
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),  # Access tokens last for 30 minutes
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),     # Refresh tokens last for 7 days
+    'ROTATE_REFRESH_TOKENS': True,                  # Generate a new refresh token on use
+    'BLACKLIST_AFTER_ROTATION': True,               # Blacklist old refresh tokens
+}
+
+SIMPLE_JWT = {
+    'BLACKLIST_AFTER_ROTATION': True,
+}
 
 
 # Static files (CSS, JavaScript, Images)
